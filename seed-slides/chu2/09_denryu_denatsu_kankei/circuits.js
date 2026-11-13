@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const source=new Image(),water=new Image(),kit=new Image(),wire=new Image();wire.src='assets/copper-wire.png';source.src='assets/resistor-source.png';water.src='assets/water-head-compare.png';kit.src='assets/apparatus.png';
+const source=new Image(),water=new Image(),kit=new Image(),wire=new Image();wire.src='assets/copper-wire.webp';source.src='assets/resistor-source.webp';water.src='assets/water-head-compare.webp';kit.src='assets/apparatus.webp';
 let ctx,time=0,labels=[];const ink='#292b2c',red='#c4161c',blue='#347f9d',green='#16816b',muted='#706d66';
 function line(points,color=ink,width=4){ctx.beginPath();ctx.moveTo(...points[0]);for(const v of points.slice(1))ctx.lineTo(...v);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
 function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}

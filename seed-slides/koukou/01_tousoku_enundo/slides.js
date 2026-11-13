@@ -2,8 +2,8 @@
 // 授業で読める順序に再構成したSeeDの試作。式は板書と独立に検算した。
 const frac = (top, bottom) => `<span class="frac"><span>${top}</span><span>${bottom}</span></span>`;
 const orbit = `<div class="orbit-figure" aria-label="等速円運動する小球の模式図"><div class="orbit-ring"></div><div class="orbit-center">O</div><div class="orbit-rotor"><div class="radius-line"></div><div class="orbit-dot"></div><div class="velocity-vector" data-at="1">v</div><div class="force-vector" data-at="2">F</div></div></div>`;
-const turntable = `<img class="lesson-photo" src="assets/turntable.png" alt="水平な回転円盤の上にある小さな金属円柱">`;
-const pendulum = `<img class="lesson-photo" src="assets/conical-pendulum.png" alt="糸が傾きながら水平な円を描く円すい振り子">`;
+const turntable = `<img class="lesson-photo" src="assets/turntable.webp" alt="水平な回転円盤の上にある小さな金属円柱">`;
+const pendulum = `<img class="lesson-photo" src="assets/conical-pendulum.webp" alt="糸が傾きながら水平な円を描く円すい振り子">`;
 
 window.lessonSlides = [
   {kind:'cover', title:'等速円運動', kicker:'高校物理｜河井先生の板書から', lead:'速さは同じ。向きが変わる。', visual:pendulum, notes:'最初に「速さが一定なのに加速度があるのか」を問い、円周上の各点で速度の向きが違うことへ導く。今回の範囲は等速円運動、回転円盤、円すい振り子。'},

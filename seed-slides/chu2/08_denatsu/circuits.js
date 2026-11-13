@@ -1,9 +1,9 @@
 (()=>{
 'use strict';
-const kit=new Image(),pump=new Image();kit.src='assets/apparatus.png';pump.src='assets/pump.png';
+const kit=new Image(),pump=new Image();kit.src='assets/apparatus.webp';pump.src='assets/pump.webp';
 const waterImages=Object.fromEntries(['series','parallel'].map(key=>{const image=new Image();image.src=`assets/water-${key}.png`;return [key,image]}));
-const levelViews=new Image();levelViews.src='assets/water-level-views.png';
-const levelSeries=new Image();levelSeries.src='assets/water-level-series-v2.png';
+const levelViews=new Image();levelViews.src='assets/water-level-views.webp';
+const levelSeries=new Image();levelSeries.src='assets/water-level-series-v2.webp';
 const ready=Promise.all([levelSeries.decode(),levelViews.decode(),kit.decode(),pump.decode(),...Object.values(waterImages).map(i=>i.decode()),document.fonts.ready]);
 let ctx,labels=[],time=0;const ink='#292b2c',red='#c4161c',blue='#347f9d',muted='#706d66';
 const atlas={battery:[15,175,490,205],off:[570,55,395,380],on:[1080,55,395,380],open:[30,535,470,360],closed:[540,645,450,250],meter:[1060,527,445,422]};

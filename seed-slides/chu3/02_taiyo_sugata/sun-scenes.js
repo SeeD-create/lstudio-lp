@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const imgs={}; for(const [k,s] of Object.entries({photo:'assets/sun_photosphere.png',prom:'assets/sun_prominence.png',corona:'assets/sun_corona.png'})){const i=new Image();i.src=s;imgs[k]=i;}
+const imgs={}; for(const [k,s] of Object.entries({photo:'assets/sun_photosphere.webp',prom:'assets/sun_prominence.webp',corona:'assets/sun_corona.webp'})){const i=new Image();i.src=s;imgs[k]=i;}
 const C={ink:'#272820',red:'#bd2426',blue:'#33718c',gold:'#d79020',paper:'#f8f5ed'};
 function bg(c,w,h){c.fillStyle=C.paper;c.fillRect(0,0,w,h);}
 function txt(c,t,x,y,size=32,col=C.ink,align='center'){c.fillStyle=col;c.font=`700 ${size}px "Noto Serif JP",serif`;c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y);}

@@ -1,6 +1,6 @@
 (()=>{
-const cloudArt=new Image();cloudArt.src='assets/cloud-comparison-v2.png';
-const ground=new Image();ground.src='assets/simulation-ground.png';let run=0;
+const cloudArt=new Image();cloudArt.src='assets/cloud-comparison-v2.webp';
+const ground=new Image();ground.src='assets/simulation-ground.webp';let run=0;
 function init(){cancelAnimationFrame(run);const s=document.querySelector('.slide:not([hidden])'),host=s?.querySelector('.front-sim');if(!host)return;host.innerHTML='<canvas width="1100" height="570" aria-label="前線が固定した観測地点を通過する同期模型"></canvas><div class="sim-controls" data-no-tap><button type="button">▶ 再生</button><input aria-label="通過前から通過後へ時間を進める" type="range" min="0" max="100" value="0"><span>通過前</span></div>';
 const c=host.querySelector('canvas'),g=c.getContext('2d'),bar=host.querySelector('input'),button=host.querySelector('button'),status=host.querySelector('span');const cold=host.dataset.kind==='cold';let t=0,play=false,last=0;const step=+s.dataset.step||0;t=[0,.30,.58,.95][Math.min(step,3)];bar.value=Math.round(t*100);
 const text=(str,x,y,size=22,color='#34312b')=>{g.fillStyle=color;g.font=`700 ${size}px "Zen Kaku Gothic New",sans-serif`;g.fillText(str,x,y)};

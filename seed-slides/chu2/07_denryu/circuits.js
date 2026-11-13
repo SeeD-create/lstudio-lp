@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const kit=new Image(),pump=new Image();kit.src='assets/apparatus.png';pump.src='assets/pump.png';
+const kit=new Image(),pump=new Image();kit.src='assets/apparatus.webp';pump.src='assets/pump.webp';
 const waterImages=Object.fromEntries(['series','parallel'].map(key=>{const image=new Image();image.src=`assets/water-${key}.png`;return [key,image]}));
 const ready=Promise.all([kit.decode(),pump.decode(),...Object.values(waterImages).map(i=>i.decode()),document.fonts.ready]);
 let ctx,labels=[],time=0;const ink='#292b2c',red='#c4161c',blue='#347f9d',muted='#706d66';

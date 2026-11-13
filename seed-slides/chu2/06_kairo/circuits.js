@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const kit=new Image(),pump=new Image();kit.src='assets/apparatus.png';
+const kit=new Image(),pump=new Image();kit.src='assets/apparatus.webp';
 const ready=Promise.all([kit.decode(),document.fonts.ready]);
 let ctx,labels=[],time=0;const ink='#292b2c',red='#c4161c',blue='#347f9d',muted='#706d66';
 const atlas={battery:[15,175,490,205],off:[570,55,395,380],on:[1080,55,395,380],open:[30,535,470,360],closed:[540,645,450,250],meter:[1060,527,445,422]};

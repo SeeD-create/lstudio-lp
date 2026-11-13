@@ -7,7 +7,7 @@
 .flow-key{position:absolute;left:20px;right:20px;bottom:12px;display:flex;gap:24px;align-items:center;font-size:23px;background:#fffdf4;padding:9px 12px;border-top:1px solid #aaa}.flow-key>span:first-child{color:#a36a00}.flow-key>span:nth-child(2){color:#087fae}.flow-status{font-size:23px;color:#38352f}
 .valve-status{position:absolute;top:524px;padding:4px 12px;background:#f1eee8;font-size:25px;border-bottom:3px solid #777}.main-status{left:60px}.cock-status{left:565px}.valve-status.is-open{border-color:#b17b12}.valve-status.is-focus{outline:3px solid #b41920}
 .burner-flame{left:704px;top:0;width:92px;height:110px;background:none!important;transform:none!important;transform-origin:50% 95%;transition:opacity .4s;animation:none!important;overflow:visible}
-.burner-flame i{display:block;position:absolute;inset:0;background-image:url(assets/parts.png);background-size:200% 185%;transform:scaleY(var(--flame-height,.68));transform-origin:50% 94%;transition:opacity .7s,transform 1s}
+.burner-flame i{display:block;position:absolute;inset:0;background-image:url(assets/parts.webp);background-size:200% 185%;transform:scaleY(var(--flame-height,.68));transform-origin:50% 94%;transition:opacity .7s,transform 1s}
 .flame-yellow{background-position:0 0;opacity:1}.flame-blue{background-position:100% 0;opacity:0}.burner-flame.blue .flame-yellow{opacity:0}.burner-flame.blue .flame-blue{opacity:1}
 .burner-flame.on i{animation:flame-breathe .65s ease-in-out infinite alternate}@keyframes flame-breathe{from{filter:brightness(.96)}to{filter:brightness(1.06)}}
 .source-fire{z-index:4;left:28px;top:18px;width:530px;height:302px;box-sizing:border-box;font-size:28px;background:#fffdf3}.source-fire img{height:210px;width:340px;margin:5px auto}
@@ -20,7 +20,7 @@
 
 /* A control turns first; only then does the newly opened gas path fill. */
 .focus-knob{transition-duration:.8s}
-.knob{background-image:url(assets/parts-brass.png)}
+.knob{background-image:url(assets/parts-brass.webp)}
 .motion-focus[data-kind="tap"],.motion-focus[data-kind="cock"]{height:305px}
 .motion-focus[data-kind="tap"] .focus-mechanism,.motion-focus[data-kind="cock"] .focus-mechanism{display:block}
 .motion-focus[data-kind="tap"] .focus-action,.motion-focus[data-kind="cock"] .focus-action{left:280px;top:110px;font-size:35px}

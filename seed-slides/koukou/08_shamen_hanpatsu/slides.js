@@ -1,0 +1,30 @@
+// 河井先生 IMG_3975 の式・図・問いを再構成。原写真は教材画面に貼らない。
+const S=(title,kicker,lead,visual,reveals,notes)=>({title,kicker,lead,visual,reveals,notes});
+const scene=(mode='all')=>`<div class="scene ${mode}"><svg viewBox="0 0 570 420" role="img" aria-label="斜面上を小球が跳ねながら下る図"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#345f7d"/></marker><marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#ad2b2b"/></marker></defs><path class="ground" d="M25 218 L545 345 L545 420 L25 420Z"/><path class="arc a1" d="M85 232 Q169 91 246 272"/><path class="arc a2" d="M246 272 Q305 171 365 301"/><path class="arc a3" d="M365 301 Q405 237 449 322"/><circle class="ball" cx="85" cy="232" r="15"/><circle class="ball" cx="246" cy="272" r="13"/><circle class="ball" cx="365" cy="301" r="11"/><circle class="ball" cx="449" cy="322" r="9"/><text x="54" y="267">P₀</text><text x="227" y="310">P₁</text><text x="353" y="337">P₂</text><text x="444" y="356" class="small">P₃</text><text x="410" y="384" class="small">θ</text><line class="gravity" x1="87" y1="88" x2="87" y2="177"/><text x="105" y="126" class="red">V</text><text x="43" y="50" class="caption">鉛直に衝突 → 反発を繰り返す</text></svg></div>`;
+const axes=`<div class="scene axes"><svg viewBox="0 0 570 420" role="img" aria-label="斜面方向と法線方向の座標軸"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#345f7d"/></marker><marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#ad2b2b"/></marker></defs><path class="ground" d="M25 243 L545 370 L545 420 L25 420Z"/><circle class="ball" cx="115" cy="265" r="15"/><line class="axis" x1="115" y1="265" x2="350" y2="322"/><line class="axis" x1="115" y1="265" x2="175" y2="32"/><line class="gravity" x1="115" y1="50" x2="115" y2="190"/><text x="350" y="319" class="blue">x：斜面に沿う</text><text x="183" y="59" class="blue">y：斜面に垂直</text><text x="133" y="125" class="red">重力・入射 V</text><text x="444" y="399">θ</text></svg></div>`;
+const F=(line,sub='')=>`<div class="formula-visual"><strong>${line}</strong>${sub?`<span>${sub}</span>`:''}</div>`;
+const D=(a,b)=>`<div class="formula-visual duo"><strong>${a}</strong><strong>${b}</strong></div>`;
+const comps=`<div class="component-table"><div class="head"><span>方向</span><span>反発直後</span><span>加速度</span></div><div><b>x：斜面</b><span>V sinθ</span><span>g sinθ</span></div><div><b>y：法線</b><span class="impact">eV cosθ</span><span>−g cosθ</span></div></div>`;
+const timeline=`<div class="timeline"><div class="row"><span class="tag">第1回</span><i class="bar b1"></i><span>T₁</span></div><div class="row"><span class="tag">第2回</span><i class="bar b2"></i><span>eT₁</span></div><div class="row"><span class="tag">第3回</span><i class="bar b3"></i><span>e²T₁</span></div><div class="row"><span class="tag">第4回</span><i class="bar b4"></i><span>e³T₁</span></div><div class="hint">各跳躍時間は前回の e 倍（0 &lt; e &lt; 1）</div></div>`;
+window.lessonSlides=[
+ {kind:'cover',title:'斜面で繰り返す反発',kicker:'高校物理｜河井先生の板書から',lead:'跳ねる時間を足すと、どこへ収束する？',visual:scene(),notes:'原板書 IMG_3975。斜面に鉛直下向き速さVで衝突する小球を扱う。図・式・説明はHTML/SVGで編集可能。'},
+ S('問い：いつまで跳ねる？','問題設定','小球が斜面を何度も跳ねる。',scene(),[['初め','鉛直下向きの速さ V で P₀ に衝突。'],['求める','反発から無限回目までの飛行時間。']],'斜面角θ、重力加速度g、反発係数e。空気抵抗と摩擦を無視する理想化。'),
+ S('使う座標を決める','方向を分ける','斜面方向 x と法線方向 y。',axes,[['x','斜面に沿って下向きを正。'],['y','斜面から離れる向きを正。']],'鉛直・水平でなく、斜面に沿った座標が板書の要点。'),
+ S('重力を分解する','斜面座標','xには g sinθ、yには −g cosθ。',axes,[['斜面方向','時間とともに下る速さが増える。'],['法線方向','小球を斜面へ戻す。']],'法線方向の符号はy正方向が斜面から離れる向きのため負。'),
+ S('鉛直の入射速度','衝突前','Vを2方向へ分ける。',D('斜面方向：V sinθ','法線方向：−V cosθ'),[['x成分','V sinθ。'],['y成分','斜面へ向かう −V cosθ。']],'角度θは斜面と水平の角。鉛直方向の速度を射影。'),
+ S('反発係数 e','衝突直後','法線方向だけ符号と大きさが変わる。',D('反発前：−V cosθ','反発後：+eV cosθ'),[['条件','0 &lt; e &lt; 1。'],['斜面方向','摩擦がなければ V sinθ のまま。']],'反発係数は接触面の法線方向について定義。接線方向の衝撃を無視する。'),
+ S('飛び出す初速度','P₀直後','xとyの初速度を並べる。',comps,[['x方向','uₓ=V sinθ。'],['y方向','uᵧ=eV cosθ。']],'この後の運動は接触中ではなく自由飛行。'),
+ S('速度の時間変化','P₀→P₁','重力の成分を加える。',D('vₓ=V sinθ+g sinθ·t','vᵧ=eV cosθ−g cosθ·t'),[['x方向','斜面下向きに加速。'],['y方向','上昇後、斜面へ戻る。']],'板書左下の2式。t=0はP₀直後。'),
+ S('位置の時間変化','P₀を原点','飛行中の軌道を表す。',D('x=V sinθ·t+½g sinθ·t²','y=eV cosθ·t−½g cosθ·t²'),[['x','斜面に沿う移動距離。'],['y','斜面からの離れ具合。']],'二次式のy=0が斜面への再衝突条件。'),
+ S('最高点まで','法線方向','vᵧ=0 を解く。',F('t<sub>頂点</sub> = eV/g','eV cosθ − g cosθ·t = 0'),[['角度','cosθ が消える。'],['次','帰ってくるまでの時間は？']],'0≤θ<90°としてcosθ>0。最高点は法線方向の位置が最大の瞬間。'),
+ S('斜面へ戻る条件','P₁に着地','y=0 を使う。',F('0 = t(eV cosθ − ½g cosθ·t)'),[['解①','t=0：飛び出した瞬間。'],['解②','t=2eV/g：次に斜面へ着く。']],'二次方程式の根のうち正の根を飛行時間とする。'),
+ S('第1回の飛行時間','結果①','T₁=2eV/g。',F('T₁ = 2eV/g','斜面角 θ に依存しない'),[['理由','法線初速度と法線加速度に cosθ。'],['確認','単位は V/g＝時間。']],'板書中央のt₁。θが消えるのは平面斜面の理想モデルの結果。'),
+ S('P₁直前の法線速度','次の反発へ','着地時は −eV cosθ。',F('vᵧ(T₁) = −eV cosθ','飛び出した速さと反対向き'),[['代入','eV cosθ−g cosθ·(2eV/g)。'],['結果','大きさは eV cosθ。']],'同じ高さ（斜面上）の2点間で法線運動を見ている。'),
+ S('P₁直後の法線速度','もう一度反発','反発係数を再び掛ける。',F('uᵧ,₂ = e²V cosθ','e × (eV cosθ)'),[['衝突前','法線の速さ eV cosθ。'],['衝突後','法線の速さ e²V cosθ。']],'摩擦なしの斜面では斜面方向の速度は変化するが、この飛行時間計算には使わない。'),
+ S('第2回の飛行時間','結果②','T₂=2e²V/g。',D('T₁=2eV/g','T₂=eT₁=2e²V/g'),[['比較','前回の e 倍。'],['予想','第3回は e²T₁。']],'P₁からP₂までの飛行時間。'),
+ S('第n回の飛行時間','規則を見つける','Tₙ=2eⁿV/g。',timeline,[['n=1','2eV/g。'],['n≥1','毎回 e 倍になる。']],'板書右の一般式。初回飛行をn=1と数える。'),
+ S('無限回の時間を足す','等比級数','T₁+T₂+T₃+…',F('T = (2V/g)(e + e² + e³ + …)','0 &lt; e &lt; 1'),[['初項','2eV/g。'],['公比','e。']],'有限の時間に無限回の理想衝突が重なる数学モデル。'),
+ S('等比級数を計算','結論','無限回の総飛行時間。',F('T = 2eV / {g(1−e)}','Σₙ₌₁∞ eⁿ = e/(1−e)'),[['条件','0 &lt; e &lt; 1。'],['板書の答え','θ は最後まで残らない。']],'第1回から無限回までの自由飛行時間の和。接触時間はゼロとみなす。'),
+ S('極端な場合を確かめる','理解の確認','e が小さいほど早く落ち着く。',D('e→0：T→0','e→1⁻：T→∞'),[['e=0','反発せず、飛行しない。'],['e=1','等比級数は収束しない。']],'e=1は完全弾性の理想極限。現実の接触変形・摩擦・空気抵抗は別の問題。'),
+ S('今日のまとめ','解法の流れ','法線方向だけで時間が決まる。',scene(),[['1','座標を斜面方向と法線方向に分ける。'],['2','y=0で各飛行時間、最後に等比級数。']],'原板書 IMG_3975 のP₀→P₁、反発後の法線速度、Tₙ、総時間を抽出。質問：なぜx方向の速度を使わずに着地時刻を求められるか。')
+];

@@ -8,7 +8,7 @@
   if(moving){c.save();c.setLineDash([2,25]);c.lineDashOffset=-phase;c.lineWidth=5;c.strokeStyle='#fff';c.stroke();c.restore()}
  }
  const panelHTML='<div class="motion-focus"><p class="focus-heading"></p><div class="focus-mechanism"><span class="fixed-index">▼</span><div class="knob focus-knob"></div><span class="rotation-symbol">↶</span></div><p class="focus-action"></p><p class="focus-effect"></p></div><div class="flow-key"><span>● ガス</span><span>● 空気</span><span class="flow-status"></span></div><div class="valve-status main-status"></div><div class="valve-status cock-status"></div>';
- function init(e){e.insertAdjacentHTML('beforeend',panelHTML);e.querySelector('.burner-flame').innerHTML='<i class="flame-yellow"></i><i class="flame-blue"></i>';e.insertAdjacentHTML('beforeend','<img class="ignition-match" src="assets/match-lit-transparent.png" alt="筒の口へ斜め下から近づける、火のついたマッチ">');e.querySelector('.source-fire').textContent='火のついたマッチを\n筒の口へ近づける';}
+ function init(e){e.insertAdjacentHTML('beforeend',panelHTML);e.querySelector('.burner-flame').innerHTML='<i class="flame-yellow"></i><i class="flame-blue"></i>';e.insertAdjacentHTML('beforeend','<img class="ignition-match" src="assets/match-lit-transparent.webp" alt="筒の口へ斜め下から近づける、火のついたマッチ">');e.querySelector('.source-fire').textContent='火のついたマッチを\n筒の口へ近づける';}
  const controlAngle=(s,key)=>(s[key]?(['tap','cock'].includes(key)?-90:key==='gas'&&s.large?-155:-110):0);
  function controls(c,s,old,t){
   for(const [key,x,y] of [['tap',119,375],['cock',656,425]]){

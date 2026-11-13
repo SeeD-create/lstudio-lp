@@ -1,6 +1,6 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.querySelectorAll('.source-fire').forEach(e=>{const img=document.createElement('img');img.src='assets/match.png';img.alt='点火用のマッチの火';e.appendChild(img)});
+ document.querySelectorAll('.source-fire').forEach(e=>{const img=document.createElement('img');img.src='assets/match.webp';img.alt='点火用のマッチの火';e.appendChild(img)});
  const scenes=[...document.querySelectorAll('[data-scene]')].map(e=>({e,config:JSON.parse(e.dataset.scene),last:-1,token:0}));
  const hose=[[119,434],[150,438],[220,448],[300,460],[390,463],[490,459],[590,451],[656,453]];
  const inlet=[[656,453],[750,454],[750,408]],barrel=[[750,408],[750,104]];

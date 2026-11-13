@@ -1,5 +1,5 @@
 (()=>{
-const img=new Image();img.src='assets/objects-alpha.png';const wt=new Image();wt.src='assets/weight-alpha.png';
+const img=new Image();img.src='assets/objects-alpha.webp';const wt=new Image();wt.src='assets/weight-alpha.webp';
 const entries=[...document.querySelectorAll('.spring-extension')].map(host=>{const d=JSON.parse(host.dataset.config),slide=host.closest('.slide');if(d.mode==='card'){host.innerHTML='<div class="spring-calc"><div class="spring-given"></div><div class="spring-rule"></div><div class="spring-work"></div></div>';host.querySelector('.spring-given').textContent=d.given;host.querySelector('.spring-rule').textContent=d.formula;return {host,d,slide}}const canvas=document.createElement('canvas');canvas.width=960;canvas.height=550;host.append(canvas);return{host,d,slide,c:canvas.getContext('2d')}});
 const ink='#292824',red='#b91c26',blue='#397c96';
 function line(c,x,y,X,Y,col=ink,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}

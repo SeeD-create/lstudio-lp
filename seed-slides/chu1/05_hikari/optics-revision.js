@@ -15,10 +15,10 @@ function reflection(r,now){const step=+r.slide.dataset.step||0,c=r.canvas.getCon
  if(showIncident)label(c,'黄：入射光 → 鏡へ',235,548,GOLD,26);if(showReflected)label(c,'赤：反射光 → 鏡から',685,548,RED,26);
 }
 for(const r of reflections)new MutationObserver(()=>{r.from=r.deg;r.to=r.slide.dataset.id==='reflect_law'&&+r.slide.dataset.step>=2?60:30;r.start=performance.now()}).observe(r.slide,{attributes:true,attributeFilter:['data-step']});
-const sprite=new Image();sprite.src='assets/red-arrow-clean.png';let crop=null;
+const sprite=new Image();sprite.src='assets/red-arrow-clean.webp';let crop=null;
 sprite.onload=()=>{crop={left:290,top:86,width:444,height:1355}};
 function arrow(c,x,axis,height,opacity=1){if(!crop)return;c.save();c.globalAlpha=opacity;c.translate(x,axis);if(height<0)c.scale(1,-1);const h=Math.abs(height),w=h*crop.width/crop.height;c.drawImage(sprite,crop.left,crop.top,crop.width,crop.height,-w/2,-h,w,h);c.restore()}
-const eye=new Image();eye.src='assets/eye-left.png';
+const eye=new Image();eye.src='assets/eye-left.webp';
 const F=170,H=90,positions=[340,510,255,200,180,170];
 const captions=[['2f','レンズの反対側','倒立・同じ大きさの実像'],['3f（遠ざける）','近くにできる','小さい実像'],['1.5f（近づける）','遠くにできる','大きい実像'],['約1.18f（まだ外側）','さらに遠くにできる','さらに大きい実像'],['約1.06f（まだ外側）','もっと遠くにできる','実像はまだできる'],['焦点上（1f）','光は平行に進む','有限の位置に交点なし'],['焦点の内側','レンズの右側からのぞく','正立・拡大の虚像']];
 const models=[...document.querySelectorAll('.revised-lens')].map(slide=>({slide,canvas:slide.querySelector('.model-canvas'),front:slide.querySelector('.projection-canvas'),virtual:slide.dataset.id==='lens_virtual',u:slide.dataset.id==='lens_virtual'?110:340,from:340,to:340,start:0}));
