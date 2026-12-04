@@ -1,0 +1,36 @@
+.water-panel{border:3px solid #28677b;border-radius:20px;background:#f2fbfc;padding:10px 18px;overflow:hidden}.channel{display:block;width:100%;height:auto;color:#173f50;font:700 24px "Yu Gothic",sans-serif;fill:currentColor}.channel+.channel{border-top:2px solid #c2dce2}.water-title{font-size:29px}.basin,.surface,.level,.marker,.arrow-water,.ripples{fill:none}.basin{stroke:#314b55;stroke-width:5;stroke-linejoin:round}.surface{stroke:#1396b7;stroke-width:4}.gate{fill:#8b6950;stroke:#533c2f;stroke-width:3}.level{stroke:#426e85;stroke-width:3;stroke-dasharray:6 4}.marker{stroke:#a55e11;stroke-width:4}.ripples{stroke:white;stroke-width:8;stroke-linecap:round;stroke-dasharray:14 34;animation:water-pass var(--period) linear infinite}.arrow-water{stroke:#007993;stroke-width:4}.stopped{font-size:21px}.water-caption{color:#194b5a;font-size:25px;line-height:1.45;font-weight:700;text-align:center;padding:7px}.paired .scene{height:360px}.paired .scene-caption{margin:3px 0;min-height:0;font-size:21px}.paired .water-panel{margin-top:10px}.water-main .channel{margin:12px auto}.water-main .scene-caption{font-weight:bold;color:#1e485d}.water-control{font:inherit;color:#175e72;margin-left:12px;cursor:pointer}.water-paused .ripples{animation-play-state:paused!important}@keyframes water-pass{to{stroke-dashoffset:-48}}@media(prefers-reduced-motion:reduce){.slide .ripples{animation:water-pass var(--period) linear infinite!important}.slide.water-paused .ripples{animation-play-state:paused!important}}
+
+.measurements {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 3px solid #284b56;
+  border-radius: 18px;
+  background: white;
+  font-family: "Yu Gothic", sans-serif;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.measurements th {
+  background: #244e5d;
+  color: white;
+  font-size: 41px;
+  padding: 10px;
+}
+.measurements td {
+  color: #182e36;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 10px;
+  border-top: 2px solid #adc1c6;
+}
+.measurements td + td { border-left: 2px solid #d3dfe1; }
+[data-step="0"] .measurements tbody tr:first-child,
+[data-step="1"] .measurements tbody tr:nth-child(2),
+[data-step="2"] .measurements tbody tr:nth-child(3),
+[data-step="3"] .measurements tbody tr:nth-child(3) {
+  background: #ffebaa;
+}
